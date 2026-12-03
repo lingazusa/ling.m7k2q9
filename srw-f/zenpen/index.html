@@ -2,6 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SRW F">
+<meta name="theme-color" content="#c0111b">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F前篇 全話攻略</title>
@@ -283,5 +289,6 @@ $('jp').addEventListener('click',()=>{const on=document.body.classList.toggle('j
 fetch('data.json').then(r=>r.json()).then(d=>{ALL=d;applySys();render()}).catch(()=>{$('list').innerHTML='<p class="wrap">資料載入失敗，請重新整理。</p>'});
 }
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})</script>
 </body>
 </html>
