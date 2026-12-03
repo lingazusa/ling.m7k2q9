@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F完結編 全話攻略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference for a player mid-campaign
+   IDEA the fold-out mission briefing sheet of a 90s PlayStation strategy manual
+   PICTURE the route map: every stage as a numbered chip on its branch line, tap to jump
+   COLOUR signal red ground for the header, white paper, ink black, cobalt for persuasion, amber-free warning orange
+   TYPE Noto Sans TC 900 display + Noto Sans TC text, Noto Sans JP for original names
+   LAYOUT title and branch legend across the top, route map full width beneath; stage cards in one column of 980px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--paper:light-dark(#f4f4f2,#191b20);--ink:light-dark(#111114,#ececef);--mute:light-dark(#5b5d66,#a3a6b0);--red:light-dark(#d0141e,#ff4b52);--redbg:#c0111b;--blue:light-dark(#1d47c9,#7d9bff);--warn:light-dark(#b3460a,#ff9a5c);--line:light-dark(#dcdcd8,#2c2f37);--chip:light-dark(#ffffff,#22252c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--redbg);color:#fff}
+.hero h1{font-weight:900;font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;max-width:62ch;opacity:.95}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:2px solid #fff}
+.map{background:var(--paper);border-bottom:1px solid var(--line)}
+.map h2{font-size:20px;margin:0 0 14px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:start}
+.row b{font-size:14px;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 8px;border-radius:8px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border:2px solid var(--c);white-space:nowrap}
+.chips a:hover,.chips a:focus-visible{background:var(--c);color:#fff;outline:none}
+.chips a.has::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);margin-left:4px}
+.seg{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}.seg:first-child{border:0;margin-top:0;padding-top:0}
+.row b small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}.row b{padding:0}}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>スーパーロボット大戦F完結編 全話攻略</h1>
+<p>第36話至最終話，所有路線。每話列出劇情、說得與它往後影響甚麼、陷阱、要點及敵人資料（HP、地圖兵器、擊破資金與零件）。人名、機體、道具以中文顯示，點一下名字會顯示日文原名。</p>
+<div class="legend" id="legend"></div>
+<p style="margin-top:14px"><a href="../zenpen/" style="color:#fff;font-weight:700">F前篇攻略 →</a></p>
+</div></header>
+
+<section class="band map"><div class="wrap">
+<h2>路線圖：點話數跳到該話</h2>
+<div class="rows" id="routes"></div>
+<p class="note">藍點＝該話有說得、加入或分歧選擇。由上至下就是遊戲次序。第55話A／B由トッド說得鏈決定；EVA隱藏路線由地上篇第63話進入，第65話即Bad Ending。每話卡底有「上一話／下一話」，在分歧點會列出各條路線。</p>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+.bar .wrap{display:grid;gap:8px}
+.strip-row{display:flex;gap:8px;align-items:center}
+.strip{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0;align-items:center}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:38px;padding:0 7px;border-radius:7px;border:2px solid var(--c);color:var(--ink);background:var(--chip);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.strip a.cur{background:var(--c);color:#fff}
+.strip i{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--c);padding:0 2px 0 6px;white-space:nowrap}
+#sbtn{flex:none}
+#sys{flex:none;font-weight:700}
+.strip-row button{padding:0 10px}
+.spanel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:4px}
+.spanel[hidden]{display:none}
+.bar input{flex:1 1 220px;font:inherit;font-size:16px;height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink)}
+.bar input:focus{border-color:var(--red);outline:none}
+.bar select,.bar button{font:inherit;font-size:15px;height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true],#sbtn[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#count{font-size:13px;color:var(--mute);white-space:nowrap}
+#tocbtn{flex:none;background:var(--redbg)!important;color:#fff!important;border-color:var(--redbg)!important}
+.toc{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.toc[hidden]{display:none}
+.tocbox{background:var(--bg);width:min(1040px,100%);max-height:85vh;overflow:auto;border-radius:14px 14px 0 0;padding:14px max(4vw,16px) 24px}
+.tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.tochead b{font-size:18px}
+#tocx{font:inherit;height:44px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);cursor:pointer}
+@media(min-width:760px){.toc{align-items:center}.tocbox{border-radius:14px;max-height:80vh}}
+</style>
+<div class="bar"><div class="wrap">
+<div class="strip-row"><button id="sys" type="button" title="切換真實系／超級系">真實系</button><div class="strip" id="strip" aria-label="本路線話數"></div><button id="tocbtn" type="button" aria-haspopup="dialog">目錄</button><button id="sbtn" type="button" aria-expanded="false" aria-controls="spanel" title="搜尋與篩選">搜尋</button></div>
+<div class="spanel" id="spanel" hidden>
+<input id="q" type="search" placeholder="搜尋：角色、機體、話名（中文或日文）" aria-label="搜尋">
+<select id="rf" aria-label="路線"><option value="">全部路線</option></select>
+<button id="jp" aria-pressed="false" type="button">全部顯示日文</button>
+<span id="count"></span>
+</div>
+</div></div>
+<div id="toc" class="toc" hidden role="dialog" aria-modal="true" aria-label="話數目錄"><div class="tocbox"><div class="tochead"><b>話數目錄</b><button id="tocx" type="button" aria-label="關閉">關閉</button></div><div class="rows" id="tocrows"></div></div></div>
+
+<style>
+main{padding:8px max(5vw,16px) 40px}
+.st{max-width:1040px;margin:28px auto 0;border-top:6px solid var(--c);background:var(--bg)}
+.st header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 0 6px}
+.no{font-weight:900;font-size:40px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.st h3{font:700 clamp(22px,3vw,28px)/1.2 "Noto Sans JP","Noto Sans TC",sans-serif;margin:0;flex:1 1 300px}
+.tag{font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--c);color:#fff;white-space:nowrap}
+.var{font-size:14px;color:var(--mute);width:100%}
+.story{font-size:17px;margin:4px 0 14px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.blk h4{font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.blk ul{margin:0;padding-left:1.15em}
+.blk li{margin:0 0 6px}
+.acts{list-style:none;padding:0!important}
+.acts li{border-left:4px solid var(--blue);padding:6px 0 6px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.k{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.imp{display:block;font-size:15px;margin-top:4px;color:var(--ink)}
+.imp::before{content:"→ 影響：";font-weight:700;color:var(--blue)}
+.trap h4{color:var(--warn)}
+.trap li::marker{color:var(--warn)}
+.n{font-weight:700;cursor:pointer;border-bottom:1px dotted var(--mute);font-family:inherit}
+.n.on::after,.jp .n::after{content:"（" attr(data-jp) "）";font:700 .88em "Noto Sans JP",sans-serif;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.nav a{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}.nav a:hover,.nav a:focus-visible{border-color:var(--c);outline:none}.nav a small{color:var(--mute);font-size:12px}.nav a.nx{text-align:right}
+.div{max-width:1040px;margin:44px auto 0;font:900 clamp(22px,3vw,28px)/1.1 "Noto Sans TC",sans-serif;color:var(--c);display:flex;align-items:center;gap:12px}.div::after{content:"";flex:1;height:2px;background:var(--c);opacity:.4}
+.full{margin:0 0 14px}.fs{padding:0 14px 12px;font-size:16px;max-width:75ch}.fs h5{font-size:14px;color:var(--mute);margin:10px 0 4px}.fs p{margin:0 0 8px}
+details{margin-top:14px;border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:15px;min-height:44px}
+details ol{margin:0;padding:0 16px 12px 2.2em;font-size:15px}
+details li{margin-bottom:4px}
+</style>
+<main id="list"><p class="wrap">載入中…</p></main>
+
+<style>
+.en{margin-top:16px}
+.en h4{font-size:15px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.en h4 small{font-weight:400;color:var(--mute);font-size:13px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:12px}
+caption{text-align:left;font-weight:700;font-size:14px;padding:6px 0;color:var(--mute)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl{display:flex;flex-wrap:wrap;gap:4px}
+.f{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;white-space:nowrap;border:1px solid currentColor}
+.f.m{color:var(--red)}.f.b{color:#fff;background:var(--ink);border-color:var(--ink)}.f.w{color:var(--blue)}
+tr.boss td:first-child{font-weight:700}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.src a{color:inherit}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td:first-child{display:block;text-align:left;font-weight:700}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;text-align:left}.stack td:empty{display:none}}
+</style>
+
+<style>
+.ends{background:var(--paper);border-top:1px solid var(--line)}
+.ends h2{font-size:clamp(26px,4vw,36px);margin:0 0 14px;line-height:1.1}
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.eg div{background:var(--bg);border-top:5px solid var(--c);padding:14px}
+.eg h3{margin:0 0 6px;font-size:18px}
+.eg p{margin:0;font-size:15px}
+.sum{margin-top:28px}
+.sum h3{font-size:20px;margin:0 0 8px}
+.sum table td:first-child{white-space:nowrap;font-weight:700}
+footer{padding:20px max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
+footer .wrap{max-width:1040px}
+footer a{color:inherit}
+</style>
+<section class="band ends" id="endings"><div class="wrap">
+<h2>結局與招募總表</h2>
+<div class="eg">
+<div style="--c:#7a3ed6"><h3>ゲスト＝ポセイダル線</h3><p>結局固定為 Good Ending（最終話「始まりと終わりが集う場所」）。W系五人歸隊、飛翼零式Custom、クェス、サザビー、ギャブレー在此線取得；ハマーン不能加入。</p></div>
+<div style="--c:#0f7a4a"><h3>DC線</h3><p>第77話「恐怖と恐慌の狭間で」決定：第7回合前不擊墜三將軍並選「稍等一下」＝最佳 Good（三將軍助戰）；選打倒メキボス＝Bad Ending。可收ハマーン、ガトー、GP-02A或ノイエ・ジール；カトル、トロワ、ヒイロ失蹤。</p></div>
+<div style="--c:#5b5d66"><h3>EVA隱藏路線</h3><p>地上篇條件達成後第63話綾波自爆，進入「僕がボクとして生まれた理由」→「未完のシ者」，結束即 Bad Ending，不會進入第67話之後。</p></div>
+</div>
+<div class="sum"><h3>所有說得、加入與選擇（依話數）</h3><div class="tw"><table class="stack" id="sumt"><thead><tr><th>話</th><th>路線</th><th>內容</th><th>往後影響</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<footer><div class="wrap">資料來源：主要整理自 srworld「スーパーロボット大戦F完結編」攻略（敵人數值、回合事件），並與 s-rpg-navi、第三避難所、Bilibili 攻略交叉核對；來源有分歧的地方已在該話注明。中文譯名以香港／台灣常用譯名為主。</div></footer>
+
+<script>
+{
+const R={com:['共通','#c0111b'],sora:['宇宙篇','#1d47c9'],chi:['地上篇','#9a5a00'],eva:['EVA隱藏','#5b5d66'],p:['ポセイダル線','#7a3ed6'],dc:['DC線','#0f7a4a'],end:['結局','#111114']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int=s=>{const n=parseInt(String(s).replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+$('legend').innerHTML=Object.entries(R).map(([k,[n,c]])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('');
+const opts=Object.entries(R).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
+$('rf').insertAdjacentHTML('beforeend',opts);
+let D=[],BY={},SEG=[],NEXT={},PREV={};
+const LAB={srwff01:'36前',srwff02:'36後'};
+const lab=s=>LAB[s.id]||s.no;
+function prep(){
+  D.forEach(s=>BY[s.id]=s);
+  const of=r=>D.filter(s=>s.r===r);
+  const pre=of('com').filter(s=>!['67','68'].includes(s.no)),post=of('com').filter(s=>['67','68'].includes(s.no));
+  const sora=of('sora'),chi=of('chi'),eva=of('eva'),p=of('p'),dc=of('dc'),end=of('end');
+  SEG=[['共通（前段）',[['com','',pre]]],['第一次分歧',[['sora','第61話選宇宙',sora],['chi','第61話選地上',chi],['eva','地上篇第63話進入',eva]]],['共通（後段）',[['com','',post]]],['第二次分歧',[['p','第68話選ポセイダル',p],['dc','第68話選DC',dc]]],['結局',[['end','',end]]]];
+  const chi63=chi.slice(0,chi.findIndex(s=>s.no==='63')+1);
+  const paths=[];
+  for(const b1 of [sora,chi])for(const b2 of [p,dc])paths.push([...pre,...b1,...post,...b2,...end]);
+  paths.push([...pre,...chi63,...eva]);
+  const add=(M,a,b)=>{(M[a.id]=M[a.id]||new Map()).set(b.id,b)};
+  paths.forEach(pt=>pt.forEach((s,i)=>{if(i<pt.length-1)add(NEXT,s,pt[i+1]);if(i)add(PREV,s,pt[i-1])}));
+  D=SEG.flatMap(([,rows])=>rows.flatMap(r=>r[2]));
+}
+function nav(s){
+  const lk=(t,cls,pfx)=>{const multi=t.length>1;return t.map(x=>`<a class="${cls}" href="#${esc(x.id)}"><small>${pfx}${multi?'（'+R[x.r][0]+'）':''}</small>${esc(lab(x))}　${esc(x.t)}</a>`).join('')};
+  const pv=[...(PREV[s.id]?.values()||[])],nx=[...(NEXT[s.id]?.values()||[])];
+  return `<nav class="nav" aria-label="上一話／下一話">${lk(pv,'pv','← 上一話')}${lk(nx,'nx','下一話 →')}</nav>`;
+}
+
+function stage(s){
+  const c=R[s.r][1];
+  let money=0;
+  s.en.forEach(g=>g.r.forEach(r=>money+=int(r.m)*(int(r.q)||1)));
+  const acts=s.acts.length?`<div class="blk"><h4>說得・加入・選擇</h4><ul class="acts">${s.acts.map(a=>`<li><span class="k">${esc(a.k)}</span>${a.t}${a.i?`<span class="imp">${a.i}</span>`:''}</li>`).join('')}</ul></div>`:'';
+  const traps=s.traps.length?`<div class="blk trap"><h4>陷阱</h4><ul>${s.traps.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  const tips=s.tips.length?`<div class="blk"><h4>攻略要點</h4><ul>${s.tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+  const left=acts||traps?`<div>${acts}${traps}</div>`:'';
+  const tl=s.tl.length?`<details><summary>回合事件時間線（${s.tl.length}項）</summary><ol>${s.tl.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:'';
+  const en=s.en.length?`<div class="en"><h4>敵人資料 <small>M＝有地圖兵器　Boss＝頭目　兩動＝兩次行動　全滅可得資金約 ${fmt(money)}</small></h4>${s.en.map(g=>`<div class="tw"><table class="stack"><caption>${g.l}</caption><thead><tr><th>機體（駕駛員）</th><th>Lv</th><th>數</th><th>HP</th><th>資金</th><th>零件</th><th>特性</th></tr></thead><tbody>${g.r.map(r=>`<tr class="${r.b?'boss':''}"><td data-l="機體">${r.n}</td><td class="r" data-l="Lv">${esc(r.lv)}</td><td class="r" data-l="數量">${esc(r.q)}</td><td class="r" data-l="HP">${esc(r.hp)}</td><td class="r" data-l="資金">${esc(r.m)}</td><td data-l="零件">${r.pt||''}</td><td data-l="特性"><span class="fl">${r.mp?'<span class="f m">M 地圖</span>':''}${r.b?'<span class="f b">Boss</span>':''}${r.w?'<span class="f w">兩動</span>':''}${r.s?`<span class="f">射程${esc(r.s)}</span>`:''}</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`:'';
+  return `<article class="st" id="${esc(s.id)}" style="--c:${c}" data-r="${s.r}"><header><span class="no">${esc(lab(s))}</span><h3>${esc(s.t)}</h3><span class="tag">${R[s.r][0]}</span>${s.v?`<span class="var">${esc(s.v)}</span>`:''}</header><p class="story">${s.story}</p>${s.full?`<details class="full"><summary>劇情（精要）</summary><div class="fs"><p>${s.full}</p></div></details>`:''}<div class="grid">${left}${tips}</div>${tl}${en}${nav(s)}<p class="src">原文：<a href="${esc(s.src)}">srworld 該話攻略</a></p></article>`;
+}
+function summary(){
+  const rows=[];D.forEach(s=>s.acts.forEach(a=>rows.push(`<tr><td data-l="話"><a href="#${esc(s.id)}">${esc(lab(s))}</a></td><td data-l="路線">${R[s.r][0]}</td><td data-l="內容"><span class="k">${esc(a.k)}</span>${a.t}</td><td data-l="影響">${a.i||''}</td></tr>`)));
+  document.querySelector('#sumt tbody').innerHTML=rows.join('');
+}
+function mapHTML(){return SEG.map(([t,rows])=>`<div class="seg">${t}</div>`+rows.map(([k,why,xs])=>xs.length?`<div class="row" style="--c:${R[k][1]}"><b>${R[k][0]}${why?`<small>${why}</small>`:''}</b><div class="chips">${xs.map(s=>`<a href="#${esc(s.id)}" class="${s.acts.length?'has':''}" title="${esc(s.t)}">${esc(lab(s))}</a>`).join('')}</div></div>`:'')
+.join('')).join('')}
+function routes(){$('routes').innerHTML=mapHTML();$('tocrows').innerHTML=mapHTML()}
+function filter(){
+  const q=$('q').value.trim().toLowerCase(),rf=$('rf').value;let n=0;
+  document.querySelectorAll('.st').forEach(el=>{
+    const ok=(!rf||el.dataset.r===rf)&&(!q||el.textContent.toLowerCase().includes(q)||[...el.querySelectorAll('.n')].some(b=>b.dataset.jp.toLowerCase().includes(q)));
+    el.hidden=!ok;if(ok)n++});
+  document.querySelectorAll('.div').forEach(d=>{let e=d.nextElementSibling,any=false;while(e&&e.classList.contains('st')){if(!e.hidden)any=true;e=e.nextElementSibling}d.hidden=!any});
+  $('count').textContent=`顯示 ${n} / ${D.length} 話`;
+}
+
+let B1='chi',B2='p',CUR='';
+function pathOf(){
+  const g=k=>SEG.flatMap(([,rows])=>rows.filter(r=>r[0]===k).flatMap(r=>r[2]));
+  const all=k=>D.filter(s=>s.r===k);
+  const pre=SEG[0][1][0][2],post=SEG[2][1][0][2];
+  if(B1==='eva'){const chi=all('chi');return [...pre,...chi.slice(0,chi.findIndex(s=>s.no==='63')+1),...all('eva')]}
+  return [...pre,...all(B1),...post,...all(B2),...all('end')];
+}
+function drawStrip(){
+  const pt=pathOf();let last='',out='';
+  pt.forEach(s=>{const c=R[s.r][1];if(s.r!==last){out+=`<i style="--c:${c}">${R[s.r][0]}</i>`;last=s.r}
+    out+=`<a href="#${esc(s.id)}" style="--c:${c}" class="${s.id===CUR?'cur':''}" title="${esc(s.t)}">${esc(lab(s))}</a>`});
+  $('strip').innerHTML=out;centerCur();
+}
+function centerCur(){const st=$('strip'),a=st.querySelector('a.cur');if(!a)return;st.scrollTo({left:a.offsetLeft-st.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}
+function setCur(id){
+  if(!id||id===CUR)return;CUR=id;const s=BY[id];let redraw=false;
+  if(['sora','chi','eva'].includes(s.r)&&B1!==s.r){B1=s.r;redraw=true}
+  if(['p','dc'].includes(s.r)&&B2!==s.r){B2=s.r;if(B1==='eva')B1='chi';redraw=true}
+  if(['p','dc','end'].includes(s.r)&&B1==='eva'){B1='chi';redraw=true}
+  if(s.r==='com'&&['67','68'].includes(s.no)&&B1==='eva'){B1='chi';redraw=true}
+  if(redraw||!$('strip').querySelector(`a[href="#${CSS.escape(id)}"]`))return drawStrip();
+  $('strip').querySelectorAll('a.cur').forEach(a=>a.classList.remove('cur'));
+  const a=$('strip').querySelector(`a[href="#${CSS.escape(id)}"]`);if(a)a.classList.add('cur');centerCur();
+}
+let tick=false;
+function spy(){tick=false;const top=document.querySelector('.bar').getBoundingClientRect().bottom+24;let cur=null;
+  for(const el of document.querySelectorAll('.st:not([hidden])')){if(el.getBoundingClientRect().top<=top)cur=el;else break}
+  setCur(cur?cur.id:(document.querySelector('.st:not([hidden])')||{}).id)}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+$('sbtn').addEventListener('click',()=>{const p=$('spanel'),open=p.hidden;p.hidden=!open;$('sbtn').setAttribute('aria-expanded',open);if(open)$('q').focus()});
+const openToc=()=>{$('toc').hidden=false;const a=$('tocrows').querySelector(`a[href="#${CSS.escape(CUR)}"]`);$('tocrows').querySelectorAll('a').forEach(x=>x.style.background='');if(a){a.style.background=getComputedStyle(a).borderColor;a.style.color='#fff';a.scrollIntoView({block:'center'})}$('tocx').focus()};
+const closeToc=()=>{$('toc').hidden=true;$('tocrows').querySelectorAll('a').forEach(x=>{x.style.background='';x.style.color=''})};
+$('tocbtn').addEventListener('click',openToc);$('tocx').addEventListener('click',()=>{closeToc();$('tocbtn').focus()});
+$('toc').addEventListener('click',e=>{if(e.target===$('toc'))closeToc();if(e.target.closest('a'))closeToc()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('toc').hidden)closeToc()});
+$('strip').addEventListener('click',e=>{const a=e.target.closest('a');if(a)setTimeout(()=>setCur(a.getAttribute('href').slice(1)),50)});
+
+let SYS='real';try{SYS=localStorage.getItem('srwff-sys')||'real'}catch(e){}
+const ALT={srwff01:{real:'うずまく悪意（前）',super:'フロンティア4の危機（前）'},srwff02:{real:'うずまく悪意（後）',super:'フロンティア4の危機（後）'},srwff22:{real:'新しい力',super:'完成！！超闘士'}};
+const HIDE={real:'srwff11-1',super:'srwff11'};
+let ALL=[];
+function applySys(){
+  $('sys').textContent=SYS==='real'?'真實系':'超級系';
+  D=ALL.filter(s=>s.id!==HIDE[SYS]).map(s=>ALT[s.id]?{...s,t:ALT[s.id][SYS],v:''}:s);
+  BY={};NEXT={};PREV={};SEG=[];prep();
+}
+$('sys').addEventListener('click',()=>{SYS=SYS==='real'?'super':'real';try{localStorage.setItem('srwff-sys',SYS)}catch(e){}const keep=CUR;applySys();CUR='';render();const t=document.getElementById(keep)||document.getElementById(keep==='srwff11'?'srwff11-1':'srwff11');if(t)t.scrollIntoView();spy()});
+function render(){
+  drawStrip();$('list').innerHTML=SEG.map(([t,rows])=>rows.map(([k,why,xs],i)=>xs.length?`<h2 class="div" style="--c:${R[k][1]}">${t==='第一次分歧'||t==='第二次分歧'?R[k][0]+'　'+why:t}</h2>`+xs.map(stage).join(''):'').join('')).join('');routes();summary();filter();
+  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}spy();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.n');if(b)b.classList.toggle('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('n'))e.target.classList.toggle('on')});
+$('q').addEventListener('input',filter);$('rf').addEventListener('change',filter);
+$('jp').addEventListener('click',()=>{const on=document.body.classList.toggle('jp');$('jp').setAttribute('aria-pressed',on)});
+fetch('data.json').then(r=>r.json()).then(d=>{ALL=d;applySys();render()}).catch(()=>{$('list').innerHTML='<p class="wrap">資料載入失敗，請重新整理。</p>'});
+}
+</script>
+</body>
+</html>
