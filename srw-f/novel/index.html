@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRW F 互動小說</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reading, a long serial novel read on a phone after work
+   IDEA a pocket paperback whose chapter ends in a fork, like a gamebook
+   PICTURE the chapter itself: big chapter number, serif body, choices as tear-off cards
+   COLOUR warm paper white, ink black, signal red for the title band, cobalt for choices; night is ink-blue paper
+   TYPE Noto Serif TC for story, Noto Sans TC for interface
+   LAYOUT one centred column of 34em; slim top bar with contents and settings */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#14161c);--ink:light-dark(#1b1a18,#e7e4dc);--mute:light-dark(#6d6860,#9b978e);--line:light-dark(#e4ddd0,#2a2d36);--red:light-dark(#c0111b,#ff5a61);--blue:light-dark(#1d47c9,#8aa5ff);--card:light-dark(#ffffff,#1d2028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{font:inherit;font-size:15px;height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.top button:focus-visible{outline:2px solid var(--blue)}
+</style>
+<div class="top"><b id="crumb">SRW F 互動小說</b><button id="back" type="button">上一步</button><button id="tocb" type="button">目錄</button><button id="fs" type="button" aria-label="字體大小">字</button></div>
+
+<style>
+main{max-width:36em;margin:0 auto;padding:28px max(5vw,18px) 80px}
+.part{color:var(--red);font-weight:700;font-size:14px;margin:0 0 4px}
+h1{font:900 clamp(30px,7vw,44px)/1.15 "Noto Serif TC",serif;margin:0 0 26px;text-wrap:balance}
+.story p{font-family:"Noto Serif TC",serif;font-size:var(--fz,18px);line-height:1.95;margin:0 0 1.05em;text-align:justify}
+.n{font-weight:inherit;cursor:pointer;border-bottom:1px dotted var(--mute)}
+.n.on::after,.jp .n::after{content:"（" attr(data-jp) "）";font-size:.8em;color:var(--mute)}
+.choices{margin-top:34px;display:grid;gap:12px}
+.choices h2{font-size:15px;color:var(--mute);margin:0;font-weight:700}
+.ch{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:16px 18px;border:2px solid var(--blue);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:56px}
+.ch:hover,.ch:focus-visible{background:var(--blue);color:#fff;outline:none}
+.ch small{display:block;font-size:14px;opacity:.75;margin-top:4px}
+.ch.go{border-color:var(--line);text-align:center;font-weight:700}
+.end{margin-top:30px;padding:18px;border-top:2px solid var(--red);text-align:center;color:var(--mute)}
+.wip{margin-top:30px;padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:15px}
+</style>
+<main id="main"><p>載入中…</p></main>
+
+<style>
+.toc{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end}
+.toc[hidden]{display:none}
+.tbox{width:min(420px,100%);height:100%;overflow:auto;background:var(--bg);padding:16px 18px 40px}
+.thead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.thead b{font-size:18px}
+.tbox button{font:inherit;font-size:15px;height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{border-bottom:1px solid var(--line)}
+.tl a{display:block;padding:12px 4px;color:var(--ink);text-decoration:none}
+.tl a.cur{color:var(--red);font-weight:700}
+.tl .pt{font-size:13px;color:var(--red);font-weight:700;padding:14px 4px 4px;border:0}
+.flags{font-size:14px;color:var(--mute);margin:14px 0}
+.danger{border-color:var(--red)!important;color:var(--red)!important}
+</style>
+<div id="toc" class="toc" hidden role="dialog" aria-modal="true" aria-label="目錄"><div class="tbox">
+<div class="thead"><b>已讀章節</b><button id="tocx" type="button">關閉</button></div>
+<p class="flags" id="flags"></p>
+<ul class="tl" id="tl"></ul>
+<p style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap"><button id="jp" type="button">全部顯示日文</button><button id="reset" type="button" class="danger">重新開始</button></p>
+<p class="flags">選擇和進度只保存在這部裝置的瀏覽器裏。</p>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='srwf-novel-v1';
+let S={cur:'p0',flags:[],hist:[],read:[],fz:18};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.cur)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let B=null;
+const has=f=>f==='*'||(f[0]==='!'?!S.flags.includes(f.slice(1)):S.flags.includes(f));
+const LABEL={real:'真實系',super:'超級系',lessie:'說得レッシィ',todd1:'說得トッド（F）',routeA:'A路線',routeB:'B路線',extra17:'隱藏關',lover:'有戀人',hamaan1:'說得ハマーン（F）'};
+function render(){
+  const c=B.ch[S.cur];
+  if(!c){$('main').innerHTML='<p>找不到這一章。</p>';return}
+  if(!S.read.includes(S.cur))S.read.push(S.cur);
+  const paras=c.p.filter(([f])=>!f||has(f)).map(([,t])=>`<p>${t}</p>`).join('');
+  let ch='';
+  const autos=c.a.filter(([f,to])=>has(f)&&B.ch[to]);
+  if(c.c.length){
+    const ok=c.c.filter(x=>B.ch[x.to]);
+    ch=`<div class="choices"><h2>${c.c.length>1?'你的選擇':''}</h2>${c.c.map((x,i)=>B.ch[x.to]?`<button class="ch${c.c.length===1?' go':''}" data-i="${i}">${x.t}${x.note?`<small>${x.note}</small>`:''}</button>`:'').join('')}</div>`;
+    if(!ok.length)ch='<p class="wip">下一章正在撰寫中，稍後再來。</p>';
+  }else if(c.a.length){
+    ch=autos.length?`<div class="choices"><button class="ch go" data-auto="${autos[0][1]}">繼續</button></div>`:'<p class="wip">下一章正在撰寫中，稍後再來。</p>';
+  }else ch='<p class="end">— 完 —</p>';
+  $('main').innerHTML=`${c.part?`<p class="part">${c.part}</p>`:''}<h1>${c.t}</h1><div class="story">${paras}</div>${ch}`;
+  $('crumb').innerHTML=c.t;
+  $('back').disabled=!S.hist.length;
+  document.documentElement.style.setProperty('--fz',S.fz+'px');
+  save();
+}
+function go(to,x){
+  S.hist.push({cur:S.cur,flags:[...S.flags]});
+  if(x){x.set.forEach(f=>{if(!S.flags.includes(f))S.flags.push(f)});S.flags=S.flags.filter(f=>!x.unset.includes(f))}
+  S.cur=to;render();scrollTo(0,0);
+}
+$('main').addEventListener('click',e=>{
+  const n=e.target.closest('.n');if(n){n.classList.toggle('on');return}
+  const b=e.target.closest('.ch');if(!b)return;
+  if(b.dataset.auto)return go(b.dataset.auto);
+  const x=B.ch[S.cur].c[+b.dataset.i];go(x.to,x);
+});
+$('back').addEventListener('click',()=>{const h=S.hist.pop();if(!h)return;S.cur=h.cur;S.flags=h.flags;render();scrollTo(0,0)});
+$('fs').addEventListener('click',()=>{S.fz=S.fz>=22?16:S.fz+2;render()});
+function openToc(){
+  let last='',html='';
+  B.order.filter(id=>S.read.includes(id)).forEach(id=>{const c=B.ch[id];if(c.part&&c.part!==last){html+=`<li class="pt">${c.part}</li>`;last=c.part}html+=`<li><a href="#" data-id="${id}" class="${id===S.cur?'cur':''}">${c.t}</a></li>`});
+  $('tl').innerHTML=html||'<li>還沒有讀過的章節。</li>';
+  const f=S.flags.map(x=>LABEL[x]).filter(Boolean);
+  $('flags').textContent=f.length?'目前的選擇：'+f.join('、'):'';
+  $('toc').hidden=false;
+}
+$('tocb').addEventListener('click',openToc);
+$('tocx').addEventListener('click',()=>$('toc').hidden=true);
+$('toc').addEventListener('click',e=>{if(e.target===$('toc'))$('toc').hidden=true;const a=e.target.closest('a[data-id]');if(a){e.preventDefault();S.hist.push({cur:S.cur,flags:[...S.flags]});S.cur=a.dataset.id;$('toc').hidden=true;render();scrollTo(0,0)}});
+$('jp').addEventListener('click',()=>document.body.classList.toggle('jp'));
+const resetBtn=$('reset');let armed=false;
+resetBtn.addEventListener('click',()=>{if(!armed){armed=true;resetBtn.textContent='再按一次確認';setTimeout(()=>{armed=false;resetBtn.textContent='重新開始'},3000);return}S={cur:'p0',flags:[],hist:[],read:[],fz:S.fz};$('toc').hidden=true;render();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('toc').hidden=true});
+fetch('story.json').then(r=>r.json()).then(d=>{B=d;if(!B.ch[S.cur])S.cur='p0';render()}).catch(()=>{$('main').innerHTML='<p>載入失敗，請重新整理。</p>'});
+}
+</script>
+</body>
+</html>
