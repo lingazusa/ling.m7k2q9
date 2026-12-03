@@ -80,8 +80,9 @@ let S={cur:'p0',flags:[],hist:[],read:[],fz:18};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.cur)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let B=null;
-const has=f=>f==='*'||(f[0]==='!'?!S.flags.includes(f.slice(1)):S.flags.includes(f));
-const LABEL={real:'真實系',super:'超級系',lessie:'說得レッシィ',todd1:'說得トッド（F）',routeA:'A路線',routeB:'B路線',extra17:'隱藏關',lover:'有戀人',hamaan1:'說得ハマーン（F）'};
+const has1=f=>f==='*'||(f[0]==='!'?!S.flags.includes(f.slice(1)):S.flags.includes(f));
+const has=f=>!f||f.split('&').every(has1);
+const LABEL={real:'真實系',super:'超級系',lessie:'說得レッシィ',todd1:'說得トッド（F）',routeA:'A路線',routeB:'B路線',extra17:'隱藏關',lover:'有戀人',hamaan1:'說得ハマーン（F）',hamaan2:'說得ハマーン（完結編）',quatre:'カトル加入',duo:'デュオ加入',trowa:'トロワ加入',heero:'ヒイロ加入',todd2:'說得トッド（2）',todd3:'說得トッド（3）',four:'救出フォウ',sora:'宇宙篇',chi:'地上篇',eva:'EVA隱藏路線',kaiser:'マジンカイザー',allenby:'アレンビー加入',toho:'東方不敗',flat:'說得フラット',wteam:'W隊事件',gab:'ギャブレー條件',pline:'ポセイダル線',dcline:'DC線',hamaan3:'ハマーン加入',gato:'ガトー加入',ideon:'イデオン同行',sangen:'三將軍和解'};
 function render(){
   const c=B.ch[S.cur];
   if(!c){$('main').innerHTML='<p>找不到這一章。</p>';return}
@@ -90,8 +91,8 @@ function render(){
   let ch='';
   const autos=c.a.filter(([f,to])=>has(f)&&B.ch[to]);
   if(c.c.length){
-    const ok=c.c.filter(x=>B.ch[x.to]);
-    ch=`<div class="choices"><h2>${c.c.length>1?'你的選擇':''}</h2>${c.c.map((x,i)=>B.ch[x.to]?`<button class="ch${c.c.length===1?' go':''}" data-i="${i}">${x.t}${x.note?`<small>${x.note}</small>`:''}</button>`:'').join('')}</div>`;
+    const vis=c.c.map((x,i)=>[x,i]).filter(([x])=>has(x.if_));const ok=vis.filter(([x])=>B.ch[x.to]);
+    ch=`<div class="choices"><h2>${vis.length>1?'你的選擇':''}</h2>${ok.map(([x,i])=>`<button class="ch${vis.length===1?' go':''}" data-i="${i}">${x.t}${x.note?`<small>${x.note}</small>`:''}</button>`).join('')}</div>`;
     if(!ok.length)ch='<p class="wip">下一章正在撰寫中，稍後再來。</p>';
   }else if(c.a.length){
     ch=autos.length?`<div class="choices"><button class="ch go" data-auto="${autos[0][1]}">繼續</button></div>`:'<p class="wip">下一章正在撰寫中，稍後再來。</p>';
