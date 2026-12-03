@@ -130,6 +130,8 @@ main{padding:8px max(5vw,16px) 40px}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.nav a{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}.nav a:hover,.nav a:focus-visible{border-color:var(--c);outline:none}.nav a small{color:var(--mute);font-size:12px}.nav a.nx{text-align:right}
 .div{max-width:1040px;margin:44px auto 0;font:900 clamp(22px,3vw,28px)/1.1 "Noto Sans TC",sans-serif;color:var(--c);display:flex;align-items:center;gap:12px}.div::after{content:"";flex:1;height:2px;background:var(--c);opacity:.4}
 .full{margin:0 0 14px}.fs{padding:0 14px 12px;font-size:16px;max-width:75ch}.fs h5{font-size:14px;color:var(--mute);margin:10px 0 4px}.fs p{margin:0 0 8px}
+.tli{margin-top:6px;padding:6px 10px;border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent);font-size:14.5px}
+.tli::before{content:"→ 實際影響："}
 details{margin-top:14px;border:1px solid var(--line);border-radius:8px}
 summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:15px;min-height:44px}
 details ol{margin:0;padding:0 16px 12px 2.2em;font-size:15px}
@@ -221,7 +223,7 @@ function stage(s){
   const traps=s.traps.length?`<div class="blk trap"><h4>陷阱</h4><ul>${s.traps.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
   const tips=s.tips.length?`<div class="blk"><h4>攻略要點</h4><ul>${s.tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
   const left=acts||traps?`<div>${acts}${traps}</div>`:'';
-  const tl=s.tl.length?`<details><summary>回合事件時間線（${s.tl.length}項）</summary><ol>${s.tl.map(x=>`<li>${x}</li>`).join('')}</ol></details>`:'';
+  const nn=(s.tn||[]).filter(Boolean).length;const tl=s.tl.length?`<details${nn?' open':''}><summary>回合事件時間線（${s.tl.length}項${nn?`，${nn}項附影響說明`:''}）</summary><ol>${s.tl.map((x,i)=>`<li>${x}${s.tn&&s.tn[i]?`<span class="imp tli">${s.tn[i]}</span>`:''}</li>`).join('')}</ol></details>`:'';
   const en=s.en.length?`<div class="en"><h4>敵人資料 <small>M＝有地圖兵器　Boss＝頭目　兩動＝兩次行動　全滅可得資金約 ${fmt(money)}</small></h4>${s.en.map(g=>`<div class="tw"><table class="stack"><caption>${g.l}</caption><thead><tr><th>機體（駕駛員）</th><th>Lv</th><th>數</th><th>HP</th><th>資金</th><th>零件</th><th>特性</th></tr></thead><tbody>${g.r.map(r=>`<tr class="${r.b?'boss':''}"><td data-l="機體">${r.n}</td><td class="r" data-l="Lv">${esc(r.lv)}</td><td class="r" data-l="數量">${esc(r.q)}</td><td class="r" data-l="HP">${esc(r.hp)}</td><td class="r" data-l="資金">${esc(r.m)}</td><td data-l="零件">${r.pt||''}</td><td data-l="特性"><span class="fl">${r.mp?'<span class="f m">M 地圖</span>':''}${r.b?'<span class="f b">Boss</span>':''}${r.w?'<span class="f w">兩動</span>':''}${r.s?`<span class="f">射程${esc(r.s)}</span>`:''}</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`:'';
   return `<article class="st" id="${esc(s.id)}" style="--c:${c}" data-r="${s.r}"><header><span class="no">${esc(lab(s))}</span><h3>${esc(s.t)}</h3><span class="tag">${R[s.r][0]}</span>${s.v?`<span class="var">${esc(s.v)}</span>`:''}</header><p class="story">${s.story}</p>${s.full?`<details class="full"><summary>劇情（精要）</summary><div class="fs"><p>${s.full}</p></div></details>`:''}<div class="grid">${left}${tips}</div>${tl}${en}${nav(s)}<p class="src">原文：<a href="${esc(s.src)}">srworld 該話攻略</a></p></article>`;
 }
