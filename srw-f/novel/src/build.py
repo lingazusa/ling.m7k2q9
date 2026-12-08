@@ -1,11 +1,13 @@
 import re,json,html,glob,sys
 sys.path.insert(0,'/home/claude/guide')
 from names import NAMES
+SP={'熱血':'熱血','魂':'魂','必中':'必中','閃避':'ひらめき','集中':'集中','加速':'加速','鐵壁':'鉄壁','氣合':'気合','激勵':'激励','覺醒':'覚醒','幸運':'幸運','努力':'努力','挑發':'挑発','擾亂':'かく乱','隱身':'隠れ身','手下留情':'てかげん','愛':'愛','信賴':'信頼'}
 keys=sorted(NAMES,key=len,reverse=True);KANA='゠-ヿ'
 rx=re.compile('|'.join('(?<![%s])'%KANA+re.escape(k)+'(?![%s])'%KANA for k in keys))
 def nm(t):
     t=html.escape(t,quote=False)
-    return rx.sub(lambda m:'<b class="n" data-jp="%s">%s</b>'%(html.escape(m.group(0)),html.escape(NAMES[m.group(0)])) if NAMES[m.group(0)]!=m.group(0) else m.group(0),t)
+    t=rx.sub(lambda m:'<b class="n" data-jp="%s">%s</b>'%(html.escape(m.group(0)),html.escape(NAMES[m.group(0)])) if NAMES[m.group(0)]!=m.group(0) else m.group(0),t)
+    return re.sub(r'【(.+?)】',lambda m:('<b class="n sp" data-jp="%s">【%s】</b>'%(SP[m.group(1)],m.group(1))) if SP.get(m.group(1),m.group(1))!=m.group(1) else '<b class="sp">【%s】</b>'%m.group(1),t)
 BATTLE={}
 for f in sorted(glob.glob('battles/*.txt')):
     for blk in re.split(r'^=== ',open(f).read(),flags=re.M)[1:]:
