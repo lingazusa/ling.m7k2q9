@@ -6,6 +6,12 @@ rx=re.compile('|'.join('(?<![%s])'%KANA+re.escape(k)+'(?![%s])'%KANA for k in ke
 def nm(t):
     t=html.escape(t,quote=False)
     return rx.sub(lambda m:'<b class="n" data-jp="%s">%s</b>'%(html.escape(m.group(0)),html.escape(NAMES[m.group(0)])) if NAMES[m.group(0)]!=m.group(0) else m.group(0),t)
+BATTLE={}
+for f in sorted(glob.glob('battles/*.txt')):
+    for blk in re.split(r'^=== ',open(f).read(),flags=re.M)[1:]:
+        head,_,body=blk.partition('\n')
+        cid,_,anc=head.partition('>')
+        BATTLE.setdefault(cid.strip(),[]).append((anc.strip(),[l for l in body.split('\n') if l.strip()!='@']))
 CH={};ORDER=[]
 for f in sorted(glob.glob('ch/*.txt')):
     for blk in re.split(r'^=== ',open(f).read(),flags=re.M)[1:]:
@@ -25,6 +31,10 @@ for f in sorted(glob.glob('ch/*.txt')):
                 txt,tgt,fl,note=m.groups()
                 choices.append(dict(t=nm(txt),to=tgt,set=[x[1:] for x in fl.split() if x[0]=='+'],unset=[x[1:] for x in fl.split() if x[0]=='-'],note=nm(note or ''),if_=cond));continue
             paras.append(s)
+        for anc,lines in BATTLE.get(cid,[]):
+            idx=next((i for i,s in enumerate(paras) if s.startswith(anc) or (s.startswith('?') and s.split(' ',1)[-1].startswith(anc))),None)
+            if idx is None: print('ANCHOR NOT FOUND',cid,anc); continue
+            paras[idx+1:idx+1]=['']+lines+['']
         out=[];buf=[]
         def flush(cond):
             if buf: out.append([cond,nm(' '.join(buf))]); buf.clear()
