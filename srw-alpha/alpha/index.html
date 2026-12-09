@@ -291,7 +291,7 @@ function stageBody(s){
   const mtxt=Object.entries(money).map(([v,n])=>(v?v+' ':'')+n.toLocaleString('en-US')).join('／')||'—';
   const en=(s.en&&s.en.length)?`<details class="en"><summary><h3>敵人資料 <small>全滅資金約 ${mtxt}（未計幸運、技能）・點擊展開</small></h3></summary><p class="enn">PP＝我方回合　EP＝敵方回合　數量「5/7」＝依條件不同</p>${s.en.map(g=>`<div class="tw"><table class="stack"><caption>${g.l}</caption><thead><tr><th>機體（駕駛員）</th><th>數</th><th>HP</th><th>資金</th><th>持有零件</th></tr></thead><tbody>${g.r.map(r=>`<tr${r.p?' class="boss"':''}><td data-l="機體">${r.n}</td><td class="r" data-l="數量">${esc(r.q)}</td><td class="r" data-l="HP">${esc(r.hp)}</td><td class="r" data-l="資金">${esc(r.m)}</td><td data-l="零件">${r.p}</td></tr>`).join('')}</tbody></table></div>`).join('')}${s.enp&&s.enp.length?`<p class="enp"><b>其他零件：</b>${s.enp.join('；')}</p>`:''}</details>`:'';
   const src=s.src.length?`<p class="src">原文：${s.src.map(x=>`<a href="${esc(x.u)}">S-RPG 攻略navi ${esc(x.t)}</a>`).join('、')}</p>`:'';
-  const plot=s.plot?`<details class="plot"><summary><b>本話經過</b><small>誰登場、加入、離隊，及主要地圖事件・點擊展開</small></summary><p>${s.plot}</p></details>`:'';
+  const plot=s.plot?`<details class="plot"><summary><b>本話劇情</b><small>劇情概要及加入、離隊・點擊展開</small></summary><p>${s.plot}</p></details>`:'';
   return `${plot}${s.story?`<p class="story">${s.story}</p>`:''}${cond}<div class="grid">${left}${tips}</div>${en}${src}`;
 }
 function navHTML(s){
