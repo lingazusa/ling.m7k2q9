@@ -1,5 +1,5 @@
 // 離線快取：頁面和資料先試網絡（拿到最新版），失敗才用快取；字體先用快取。
-const CACHE='srwa-v6';
+const CACHE='srwa-v8';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png',
  'alpha/','alpha/index.html','alpha/data.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
