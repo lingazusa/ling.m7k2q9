@@ -131,6 +131,7 @@ a{color:var(--blue)}
 .plot summary small{color:var(--mute);font-size:13px}
 .plot p{margin:0;padding:0 14px 12px;font-size:16px;max-width:70ch}
 .info{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr);gap:6px 18px;margin:6px 0 10px;padding:8px 14px;border:1px dashed color-mix(in srgb,var(--c,#888) 45%,transparent);border-radius:8px;font-size:14px}
+.info .ff{grid-column:1/-1;border-top:1px dotted color-mix(in srgb,var(--c,#888) 35%,transparent);padding-top:6px}
 .info dt{font-weight:700;font-size:12px;opacity:.75}.info dd{margin:2px 0 0}.info small{opacity:.65;font-size:11px}
 @media (max-width:560px){.info{grid-template-columns:1fr}}
 .bd.bt{background:#5f7d5a}.bd.bt.sp{background:#3d4f8a}
@@ -325,7 +326,7 @@ function hsBlock(s){
     return `<details class="hsi"${s.hs.length<=3?' open':''}><summary><h4><span>${h.n}</span><span class="hx">條件 ${idx.map(i=>i+1).join('・')}／共 ${Y} 項</span></h4></summary><ol class="hsl">${li}</ol><p class="hsr"><b>全部達成：</b>${h.res}</p>${kill?`<p class="hsk"><b>⚔ 可直接擊墜：</b>如果第 1${first>1?'～'+first:''} 項有任何一項沒有達成，這個隱藏要素已經拿不到，本話不用再手下留情，可以直接擊墜（熟練度等其他條件照舊）。</p>`:''}</details>`}).join('')}</div>`;
 }
 function stageBody(s){
-  const I=s.info;const info=I?`<dl class="info"><div><dt>出擊數</dt><dd>${I.n}</dd></div><div><dt>地形</dt><dd>${I.ter}${I.g?' <small>（按劇情推斷）</small>':''}</dd></div></dl>`:'';
+  const I=s.info;const info=I?`<dl class="info"><div><dt>出擊數</dt><dd>${I.n}</dd></div><div><dt>地形</dt><dd>${I.ter}${I.g?' <small>（按劇情推斷）</small>':''}</dd></div>${I.f?`<div class="ff"><dt>強制出擊 <small>劇情指定、不能自選</small></dt><dd>${I.f}</dd></div>`:''}</dl>`:'';
   const cond=(s.win||s.lose||s.sk)?`<dl class="cond">${s.win?`<div><dt>勝利條件</dt><dd>${s.win}</dd></div>`:''}${s.lose?`<div><dt>敗北條件</dt><dd>${s.lose}</dd></div>`:''}${s.sk?`<div><dt>熟練度${s.sk.pt?` <span class="pt">${esc(s.sk.pt)}</span>`:''}</dt><dd>${s.sk.t}</dd></div>`:''}</dl>`:'';
   const acts=s.acts.length?`<div class="blk"><h3>加入・分歧・隱藏要素</h3><ul class="acts">${s.acts.map(a=>`<li><span class="k">${esc(a.k)}</span>${a.t}</li>`).join('')}</ul></div>`:'';
   const unc=s.unc.length?`<div class="blk trap"><h3>⚠ 未確認</h3><ul>${s.unc.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
