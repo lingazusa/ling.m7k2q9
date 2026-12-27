@@ -1,8 +1,9 @@
 // 離線快取：頁面和資料先試網絡（拿到最新版），失敗才用快取；字體先用快取。
-const CACHE='srwa-v29';
+const CACHE='srwa-v30';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-180.png',
  'alpha/','alpha/index.html','alpha/data.json',
- 'gaiden/','gaiden/index.html','gaiden/data.json'];
+ 'gaiden/','gaiden/index.html','gaiden/data.json',
+ 'alpha2/','alpha2/index.html','alpha2/data.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
