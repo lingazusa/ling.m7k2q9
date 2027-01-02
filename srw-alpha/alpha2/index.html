@@ -135,6 +135,19 @@ a{color:var(--blue)}
 .info .ff{grid-column:1/-1;border-top:1px dotted color-mix(in srgb,var(--c,#888) 35%,transparent);padding-top:6px}
 .info dt{font-weight:700;font-size:12px;opacity:.75}.info dd{margin:2px 0 0}.info small{opacity:.65;font-size:11px}
 @media (max-width:560px){.info{grid-template-columns:1fr}}
+/* 指定出擊機體展開清單 */
+.info>div:has(.fu[open]){grid-column:1/-1}
+.fu{margin-top:4px}
+.fu>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;font-weight:700;color:var(--c,var(--red))}
+.fu>summary::-webkit-details-marker{display:none}
+.fu>summary::before{content:"▸"}.fu[open]>summary::before{content:"▾"}
+.fu>summary small{font-weight:400;color:var(--ink)}
+.fg{border-top:1px dotted color-mix(in srgb,var(--c,#888) 35%,transparent);padding:8px 0}
+.fg h4{margin:0 0 6px;font-size:13px}
+.fg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fg li{margin:0;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--chip)}
+.fg li.sel{border-style:dashed;background:none;color:var(--mute)}
+.fg p,.fx{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .bd.bt{background:#5f7d5a}.bd.bt.sp{background:#3d4f8a}
 .cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:8px 18px;margin:6px 0 16px;padding:10px 14px;background:var(--paper);border-radius:8px}
 .cond div{font-size:15px}
@@ -350,8 +363,13 @@ function hsBlock(s){
     return `<details class="hsi"${s.hs.length<=3?' open':''}><summary><h4><span>${h.n}</span><span class="hx">條件 ${idx.map(i=>i+1).join('・')}／共 ${Y} 項</span></h4></summary><ol class="hsl">${li}</ol><p class="hsr"><b>全部達成：</b>${h.res}</p>${kill?`<p class="hsk"><b>⚔ 可直接擊墜：</b>如果第 1${first>1?'～'+first:''} 項有任何一項沒有達成，這個隱藏要素已經拿不到，本話不用再手下留情，可以直接擊墜（熟練度等其他條件照舊）。</p>`:''}</details>`}).join('')}</div>`;
 }
 function needRow(s){const n=[...new Set((s.ev||[]).filter(e=>e.n).map(e=>e.n))];return n.length?`<div class="ff need"><dt>記得出擊 <small>本話特殊事件／對話需要</small></dt><dd>${n.join('；')}</dd></div>`:''}
+// 指定出擊機體展開清單（資料由 tools/sortie.py 產生，三部曲共用）
+function fuBlock(I){
+  if(!I.fg)return '';
+  return `<details class="fu"><summary>查看指定出擊機體 <small>劇情指定・點擊展開</small></summary>${I.fg.map(g=>`<div class="fg"><h4>${g.l}</h4><ul>${g.u.map(([t,s])=>`<li${s?' class="sel"':''}>${t}</li>`).join('')}</ul>${g.x?`<p>${g.x}</p>`:''}</div>`).join('')}${I.fx?`<p class="fx">${I.fx}</p>`:''}</details>`;
+}
 function stageBody(s){
-  const I=s.info;const info=I?`<dl class="info"><div class="ff f0"><dt>出擊數</dt><dd>${I.n}</dd></div>${I.f?`<div class="ff"><dt>強制出擊 <small>劇情指定、不能自選・「＋」＝同一小隊</small></dt><dd>${I.f}</dd></div>`:''}</dl>`:'';
+  const I=s.info;const info=I?`<dl class="info"><div class="ff f0"><dt>出擊數</dt><dd>${I.n}${fuBlock(I)}</dd></div></dl>`:'';
   const cond=(s.win||s.lose||s.sk)?`<dl class="cond">${s.win?`<div><dt>勝利條件</dt><dd>${s.win}</dd></div>`:''}${s.lose?`<div><dt>敗北條件</dt><dd>${s.lose}</dd></div>`:''}${s.sk?`<div><dt>熟練度${s.sk.pt?` <span class="pt">${esc(s.sk.pt)}</span>`:''}</dt><dd>${s.sk.t}</dd></div>`:''}</dl>`:'';
   const acts=s.acts.length?`<div class="blk"><h3>加入・分歧・隱藏要素</h3><ul class="acts">${s.acts.map(a=>`<li><span class="k">${esc(a.k)}</span>${a.t}</li>`).join('')}</ul></div>`:'';
   const unc=s.unc.length?`<div class="blk trap"><h3>⚠ 未確認</h3><ul>${s.unc.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
